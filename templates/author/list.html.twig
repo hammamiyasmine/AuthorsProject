@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des auteurs</title>
+   
+</head>
+<body>
+    <h1>Liste des auteurs</h1>
+
+    {% if authors is not empty %}
+        <p>Nombre d'auteurs : {{ countAuthors }}</p>
+        <p>Total des livres : {{ totalBooks }}</p>
+
+        <table border="2">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Nombre de livres</th>
+                    <th>Détails</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for author in authors %}
+                    <tr>
+                        <td><img src="{{ author.picture }}" alt="{{ author.username }}" width="80"></td>
+                        <!--affiche le nombre en majuscule upper--> 
+                        <td>{{ author.username|upper }}</td>
+                        <td>{{ author.email }}</td>
+                        <td>{{ author.nb_books }}</td>
+                        <td><a href="{{ path('author_details', {id: author.id}) }}">Details</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucun auteur trouvé.</p>
+    {% endif %}
+</body>
+</html>
